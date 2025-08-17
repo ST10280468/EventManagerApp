@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <update throttle="100" rescan="1440" currentversion="25.031.0217.0003" maxapplicable="25.031.0217.0002" minapplicable="16.000.0000.0000" maxrandomdelay="360" absolutedelay="4320" useractivedelay="7" maxidlechecks="6">
+    <binary sha1hash="KhmO1n6GXE5JAbxnksXS9XPyNgQ=" sha256hash="QaGlzCLPPsC+bnjci1KOQCflCHsPRLVxZCP/G8aznww=" url="https://oneclient.sfx.ms/Win/Installers/25.031.0217.0003/OneDriveSetup.exe" />
+    <amd64binary sha1hash="pI8oslnoQSvo47OddvHO6lNPEF0=" sha256hash="RARl4qKylr+0jdN/g3NyR4QzUVyjaGRPu7CiOPQ05Ps=" url="https://oneclient.sfx.ms/Win/Installers/25.031.0217.0003/amd64/OneDriveSetup.exe" />
+    <arm64binary sha1hash="3VnqbpQ/1MCvoF/rKYnMJD/Ybj0=" sha256hash="lTNrEbyJ6fLLtv0yC43ydKjF7DV7LNKd1VtEXfncdfg=" url="https://oneclient.sfx.ms/Win/Installers/25.031.0217.0003/arm64/OneDriveSetup.exe" />
+  </update>
+  <update throttle="50" rescan="1440" currentversion="25.035.0223.0003" maxapplicable="25.999.9999.9999" minapplicable="16.000.0000.0000" maxrandomdelay="360" absolutedelay="4320" useractivedelay="7" maxidlechecks="6">
+    <binary sha1hash="l6uauDTFPcMdQtOGSlW3Eb81wxo=" sha256hash="wKhpET9NrFl1DEBgkyNiB3fLxCCCCK3j4iTNWRhxHRE=" url="https://oneclient.sfx.ms/Win/Installers/25.035.0223.0003/OneDriveSetup.exe" />
+    <amd64binary sha1hash="EEOAWVuwn/ntaL3qnpsxYh/qMnI=" sha256hash="a42mpllBfY/6mZJLF9VuFraCXXj903uo0rInsAkF1IE=" url="https://oneclient.sfx.ms/Win/Installers/25.035.0223.0003/amd64/OneDriveSetup.exe" />
+    <arm64binary sha1hash="KDVZVFf2lkyeR7Ia/fKSUHWLzSw=" sha256hash="Xu4AfFUwJA2EKh6z0VCLHAnx2MK3YE1JRbY3nXDGjB0=" url="https://oneclient.sfx.ms/Win/Installers/25.035.0223.0003/arm64/OneDriveSetup.exe" />
+  </update>
+</root>

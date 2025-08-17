@@ -1,0 +1,112 @@
+﻿@model EventPlanningApp.Models.Venue
+
+<div class="container">
+    <h2 class="text-center mb-5">Choose your Venue</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <!-- Venue Name -->
+        <div class="form-group mb-3">
+            <label for="Name" class="col-sm-4 col-form-label">Name</label>
+            <div class="col-sm-8">
+                <input class="form-control" asp-for="Name" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Venue Location -->
+        <div class="form-group mb-3">
+            <label for="Location" class="col-sm-4 col-form-label">Location</label>
+            <div class="col-sm-8">
+                <input class="form-control" asp-for="Location" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Venue Capacity -->
+        <div class="form-group mb-3">
+            <label for="Capacity" class="col-sm-4 col-form-label">Capacity</label>
+            <div class="col-sm-8">
+                <select class="form-select" asp-for="Capacity">
+                    <option value="">-- Select Capacity --</option>
+                    <option value="50">50 People</option>
+                    <option value="100">100 People</option>
+                    <option value="200">200 People</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span asp-validation-for="Capacity" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- Image URL Input -->
+        <div class="form-group mb-3">
+            <label for="ImageUrl" class="col-sm-4 col-form-label">Image URL</label>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" name="ImageUrl" placeholder="Enter image URL" value="@Model.ImageUrl" />
+                <span asp-validation-for="ImageUrl" class="text-danger"></span>
+            </div>
+        </div>
+
+
+        <!-- Submit Button -->
+        <div class="text-center">
+            <button type="submit" class="btn btn-custom">Save Venue</button>
+        </div>
+    </form>
+</div>
+
+<style>
+    body {
+        background-color: #f5efe6;
+        font-family: 'Arial', sans-serif;
+        color: #000000;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #fff8f0;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #000000;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-custom {
+        background-color: #d4a373;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        border-radius: 6px;
+    }
+
+        .btn-custom:hover {
+            background-color: #c28e5c;
+            transform: scale(1.05);
+        }
+
+        .btn-custom:active {
+            background-color: #b07d4d;
+            transform: scale(0.95);
+        }
+
+
+    button {
+        margin-top: 20px;
+    }
+
+    .form-control, .form-select {
+        width: 100%;
+    }
+</style>

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<EventPlanningApp.Models.Event>
+
+@{
+    ViewData["Title"] = "Event List";
+}
+
+<style>
+    body {
+        background-color: #f5efe6; /* Soft beige background */
+        font-family: 'Arial', sans-serif; /* Arial font */
+        color: #000000; /* Black text */
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #fff8f0;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        text-align: center;
+        color: #000000;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        background-color: #d4a373; /* Custom button color */
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+
+        .btn-custom:hover {
+            background-color: #c28e5c;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+</style>
+
+<div class="container">
+    <h2>Event List</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Event Name</th>
+                <th>Event Date</th>
+                <th>Event Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var eventModel in Model)
+            {
+                <tr>
+                    <td>@eventModel.event_name</td>
+                    <td>@eventModel.event_date.ToString("yyyy-MM-dd")</td>
+                    <td>@eventModel.event_description</td>
+                    <td>
+                        <a href="@Url.Action("Edit", "Event", new { id = eventModel.event_id })" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="@Url.Action("Delete", "Event", new { id = eventModel.event_id })" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a href="@Url.Action("Create", "Event")" class="btn btn-primary">Create New Event</a>
+</div>

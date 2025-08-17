@@ -1,0 +1,140 @@
+﻿@model List<EventPlanningApp.Models.Venue>
+
+<style>
+    body {
+        background-color: #f5efe6; /* Beige background */
+        font-family: 'Arial', sans-serif; /* Use Arial font */
+        color: #000000; /* Standard black text */
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #000000;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        background-color: #d4a373; /* Custom button color */
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+
+        .btn-custom:hover {
+            background-color: #c28e5c;
+        }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse; /* To ensure no extra space between table cells */
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #dddddd; /* Light border for table cells */
+    }
+
+    th {
+        background-color: #f1f1f1;
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    .image-container img {
+        max-width: 200px;
+        height: auto;
+        display: block;
+        margin: 5px auto;
+        border-radius: 8px;
+    }
+
+    .actions a {
+        font-weight: bold; /* Make the actions bold */
+        text-decoration: none;
+    }
+
+        .actions a.btn-sm {
+            font-weight: bold;
+        }
+</style>
+
+<div class="container">
+    <h2>List of Venues</h2>
+
+    <div class="row mb-4">
+        <div class="col text-end">
+            <a asp-controller="Venue" asp-action="Create" class="btn btn-custom">New Venue</a>
+        </div>
+    </div>
+
+    <!-- Check if the model is null or empty before rendering the table -->
+    @if (Model != null && Model.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Capacity</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var venue in Model)
+                {
+                    <tr>
+                        <td>@venue.Id</td>
+                        <td>@venue.Name</td>
+                        <td>@venue.Location</td>
+                        <td>@venue.Capacity</td>
+                        <td class="image-container">
+                            @if (!string.IsNullOrEmpty(venue.ImageUrl))
+                            {
+                                <div>
+                                    <a href="@venue.ImageUrl" target="_blank">
+                                        <img src="@venue.ImageUrl" alt="@venue.Name" />
+                                    </a>
+                                </div>
+                            }
+                            else
+                            {
+                                <p>No image available</p>
+                            }
+                        </td>
+                        <td class="actions">
+                            <a class="btn btn-custom btn-sm" asp-controller="Venue" asp-action="Edit" asp-route-id="@venue.Id">Edit</a>
+                            <a class="btn btn-danger btn-sm" asp-controller="Venue" asp-action="Delete" asp-route-id="@venue.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+
+
+               
+            </tbody>
+        </table>
+        <a href="@Url.Action("Create", "Venue")"></a>
+    }
+    else
+    {
+        <p>No venues available.</p>
+    }
+</div>

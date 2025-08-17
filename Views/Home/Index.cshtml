@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Image Section -->
+<div class="hero-image">
+    <div class="hero-text">Welcome to EventEase App</div>
+</div>
+
+<!-- Sections for Venues, Events, and Bookings -->
+<div class="sections">
+    <div class="section">
+        <a href="@Url.Action("Create", "Venue")">
+            <h2>Venues</h2>
+            <p>Browse and select your perfect venue for any occasion.</p>
+        </a>
+    </div>
+    <div class="section">
+        <a href="@Url.Action("Create", "Event")">
+            <h2>Events</h2>
+            <p>Explore upcoming events and select your favorites.</p>
+        </a>
+    </div>
+    <div class="section">
+        <a href="@Url.Action("Create", "Booking")">
+            <h2>Bookings</h2>
+            <p>Manage and view all your bookings in one place.</p>
+        </a>
+    </div>
+</div>
